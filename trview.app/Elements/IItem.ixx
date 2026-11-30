@@ -13,11 +13,12 @@ import :IRenderable;
 import :IFilterable;
 import :IModelStorage;
 import :IPickable;
+import :IElement;
 import :Forward;
 
 namespace trview
 {
-    export struct IItem : public IRenderable, public IFilterable, public IPickable
+    export struct IItem : public IRenderable, public IFilterable, public IPickable, public IElement
     {
         using EntitySource =
             std::function<std::shared_ptr<IItem> (const trlevel::ILevel&, const trlevel::tr2_entity&, uint32_t, const std::vector<std::weak_ptr<ITrigger>>&, const IModelStorage&, const std::weak_ptr<ILevel>&, const std::weak_ptr<IRoom>&)>;
@@ -48,7 +49,6 @@ namespace trview
         virtual uint16_t activation_flags() const = 0;
         virtual bool clear_body_flag() const = 0;
         virtual bool invisible_flag() const = 0;
-        virtual DirectX::SimpleMath::Vector3 position() const = 0;
         virtual std::weak_ptr<ILevel> level() const = 0;
         virtual int32_t angle() const = 0;
         virtual std::unordered_set<std::string> categories() const = 0;

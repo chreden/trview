@@ -351,6 +351,11 @@ namespace trview
         return static_cast<int32_t>(number());
     }
 
+    void Item::set_position(const Vector3& position)
+    {
+        _position = position;
+    }
+
     bool is_mutant_egg(const IItem& item)
     {
         return is_mutant_egg(item.type_id());
