@@ -8,6 +8,7 @@ export import :IUpdateChecker;
 export import :ViewMenu;
 export import :ApplicationCreate;
 
+export import :IElement;
 export import :Windows;
 export import :IImGuiBackend;
 export import :Action;

@@ -317,6 +317,8 @@
     <ClCompile Include="Geometry\IPickable.ixx" Filter="Geometry" />
     <ClCompile Include="Elements\Light\ILightFunctions.ixx" Filter="Elements\Light" />
     <ClCompile Include="Forward.ixx" />
+    <ClCompile Include="IElement\IElement.ixx" Filter="Elements\IElement" />
+    <ClCompile Include="IElement\IElement.cpp" Filter="Elements\IElement" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resources\resource.h" Filter="Resources" />
@@ -526,6 +528,9 @@
     </Filter>
     <Filter Include="Lua\Triangle">
       <UniqueIdentifier>{f085dece-88c3-41f1-83b8-518066f3002f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Elements\IElement">
+      <UniqueIdentifier>{b57b4b2a-4e5a-415b-8173-a52f1c850017}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
