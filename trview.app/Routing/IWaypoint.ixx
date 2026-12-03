@@ -11,6 +11,7 @@ import trview.common;
 import :IRenderable;
 import :IPickable;
 import :IItem;
+import :IElement;
 import :Forward;
 
 namespace trview
@@ -18,7 +19,7 @@ namespace trview
     /// <summary>
     /// A waypoint in a route.
     /// </summary>
-    export struct IWaypoint : public IRenderable, public IPickable
+    export struct IWaypoint : public IRenderable, public IPickable, public IElement
     {
         /// <summary>
         /// Defines the possible types of waypoint.
@@ -57,11 +58,6 @@ namespace trview
         /// </summary>
         /// <returns>The bounding box.</returns>
         virtual DirectX::BoundingBox bounding_box() const = 0;
-        /// <summary>
-        /// Get the position of the waypoint in the 3D view,
-        /// </summary>
-        /// <returns></returns>
-        virtual DirectX::SimpleMath::Vector3 position() const = 0;
         /// <summary>
         /// Get the type of the waypoint.
         /// </summary>
@@ -122,7 +118,6 @@ namespace trview
         virtual DirectX::SimpleMath::Vector3 normal() const = 0;
         virtual WaypointRandomizerSettings randomizer_settings() const = 0;
         virtual void set_randomizer_settings(const WaypointRandomizerSettings& settings) = 0;
-        virtual void set_position(const DirectX::SimpleMath::Vector3& position) = 0;
         virtual Colour route_colour() const = 0;
         virtual Colour waypoint_colour() const = 0;
         virtual void set_normal(const DirectX::SimpleMath::Vector3& normal) = 0;
