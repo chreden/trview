@@ -95,6 +95,9 @@ copy ""$(OutDir)*.cso"" ""$(ProjectDir)Resources\Generated""</Command>
     <ClCompile Include="Settings\UserSettingsPatches.cpp" />
     <ClCompile Include="Sound\Sound.cpp" />
     <ClCompile Include="Sound\SoundStorage.cpp" />
+    <ClCompile Include="Tools\IMover.ixx" />
+    <ClCompile Include="Tools\Mover.cpp" />
+    <ClCompile Include="Tools\Mover.ixx" />
     <ClCompile Include="trview.app.ixx" />
     <ClCompile Include="Windows\AutoHider.cpp" />
     <ClCompile Include="Windows\About\AboutWindow.cpp" />

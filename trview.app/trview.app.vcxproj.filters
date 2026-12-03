@@ -319,6 +319,9 @@
     <ClCompile Include="Forward.ixx" />
     <ClCompile Include="IElement\IElement.ixx" Filter="Elements\IElement" />
     <ClCompile Include="IElement\IElement.cpp" Filter="Elements\IElement" />
+    <ClCompile Include="Tools\IMover.ixx" Filter="Tools" />
+    <ClCompile Include="Tools\Mover.ixx" Filter="Tools" />
+    <ClCompile Include="Tools\Mover.cpp" Filter="Tools" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resources\resource.h" Filter="Resources" />
