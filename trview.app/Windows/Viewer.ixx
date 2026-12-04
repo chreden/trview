@@ -20,6 +20,7 @@ import :CameraInput;
 import :WindowResizer;
 import :AlternateGroupToggler;
 import :MenuDetector;
+import :IMover;
 
 namespace trview
 {
@@ -44,7 +45,8 @@ namespace trview
             const std::shared_ptr<IClipboard>& clipboard,
             const std::shared_ptr<ICamera>& camera,
             const graphics::ISamplerState::Source& sampler_source,
-            const std::weak_ptr<IMessageSystem>& messaging);
+            const std::weak_ptr<IMessageSystem>& messaging,
+            const std::shared_ptr<IMover>& mover);
         virtual ~Viewer() = default;
         std::weak_ptr<ICamera> camera() const override;
         virtual ICamera::Mode camera_mode() const override;
@@ -171,6 +173,8 @@ namespace trview
 
         // TODO: Changes due to messaging:
         std::weak_ptr<IRoom> _latest_room;
+
+        std::shared_ptr<IMover> _mover;
     };
 }
 

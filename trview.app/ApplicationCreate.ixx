@@ -90,6 +90,7 @@ import :Item;
 import :Trigger;
 import :Model;
 import :Room;
+import :Mover;
 
 namespace trview
 {
@@ -541,6 +542,8 @@ namespace trview
             std::make_unique<LevelInfo>(*texture_storage, level_name_lookup));
         messaging->add_recipient(viewer_ui);
 
+        auto mover = std::make_shared<Mover>();
+
         auto viewer = std::make_shared<Viewer>(
             window,
             device,
@@ -556,7 +559,8 @@ namespace trview
             clipboard,
             camera,
             sampler_source,
-            messaging);
+            messaging,
+            mover);
         messaging->add_recipient(viewer);
         viewer->initialise();
 

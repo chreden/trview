@@ -126,6 +126,7 @@
     <ClCompile Include="Sound\MockSoundStorage.ixx" />
     <ClCompile Include="Tools\MockCompass.ixx" />
     <ClCompile Include="Tools\MockMeasure.ixx" />
+    <ClCompile Include="Tools\MockMover.ixx" />
     <ClCompile Include="Tools\MockToolbar.ixx" />
     <ClCompile Include="trview.app.mocks.ixx" />
     <ClCompile Include="UI\MockCameraControls.ixx" />

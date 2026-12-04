@@ -130,6 +130,7 @@ namespace
             std::shared_ptr<MockCamera> camera{ mock_shared<MockCamera>() };
             ISamplerState::Source sampler_source{ [](auto&&...) { return mock_shared<MockSamplerState>(); } };
             std::shared_ptr<IMessageSystem> messaging{ mock_shared<MockMessageSystem>() };
+            std::shared_ptr<IMover> mover { mock_shared<MockMover>() };
 
             std::unique_ptr<Viewer> build()
             {
@@ -137,7 +138,7 @@ namespace
                 ON_CALL(*camera, idle_rotation).WillByDefault(Return(true));
                 return std::make_unique<Viewer>(window, device, std::move(ui), std::move(picking), std::move(mouse), shortcuts, route,
                     std::move(compass), std::move(measure), device_window_source, std::move(sector_highlight), clipboard, camera,
-                    sampler_source, messaging);
+                    sampler_source, messaging, mover);
             }
 
             test_module& with_camera(const std::shared_ptr<MockCamera>& camera)

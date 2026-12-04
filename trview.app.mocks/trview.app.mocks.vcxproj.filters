@@ -101,5 +101,8 @@
     <ClCompile Include="Windows\MockWindows.ixx" Filter="Windows" />
     <ClCompile Include="MockApplication.ixx" />
     <ClCompile Include="trview.app.mocks.ixx" />
+    <ClCompile Include="Tools\MockMover.ixx">
+      <Filter>Tools</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

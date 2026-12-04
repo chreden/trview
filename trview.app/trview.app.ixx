@@ -125,6 +125,7 @@ export import :IModel;
 export import :IPicking;
 export import :IScriptable;
 export import :ISound;
+export import :IMover;
 
 export import :Lua;
 export import :LuaVector2;

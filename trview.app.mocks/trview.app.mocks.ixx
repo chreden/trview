@@ -54,3 +54,4 @@ export import :MockWindows;
 export import :MockFonts;
 export import :MockFileMenu;
 export import :MockImGuiBackend;
+export import :MockMover;
