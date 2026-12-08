@@ -542,7 +542,8 @@ namespace trview
             std::make_unique<LevelInfo>(*texture_storage, level_name_lookup));
         messaging->add_recipient(viewer_ui);
 
-        auto mover = std::make_shared<Mover>();
+        const auto mover_ball_mesh = create_sphere_mesh(default_mesh_source, 24, 24);
+        auto mover = std::make_shared<Mover>(mover_ball_mesh);
 
         auto viewer = std::make_shared<Viewer>(
             window,

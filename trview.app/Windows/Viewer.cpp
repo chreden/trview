@@ -1022,6 +1022,8 @@ namespace trview
 
             level->render_transparency(*_camera);
             _compass->render(*_camera);
+
+            _mover->render(*_camera, Colour::White);
         }
     }
 
