@@ -48,10 +48,10 @@ namespace trview
     /// @returns The new mesh.
     export std::shared_ptr<IMesh> create_mesh(const trlevel::tr_mesh& mesh, const IMesh::Source& source, const ILevelTextureStorage& texture_storage, const trlevel::PlatformAndVersion& platform_and_version, bool transparent_collision = true);
 
+    export std::shared_ptr<IMesh> create_arrow_mesh(const IMesh::Source& source);
     /// Create a new cube mesh.
     export std::shared_ptr<IMesh> create_cube_mesh(const IMesh::Source& source);
     export std::shared_ptr<IMesh> create_frustum_mesh(const IMesh::Source& source);
-
     export std::shared_ptr<IMesh> create_sphere_mesh(const IMesh::Source& source, uint32_t stacks, uint32_t slices);
 
     export enum class SpriteOffsetMode

@@ -543,7 +543,8 @@ namespace trview
         messaging->add_recipient(viewer_ui);
 
         const auto mover_ball_mesh = create_sphere_mesh(default_mesh_source, 24, 24);
-        auto mover = std::make_shared<Mover>(mover_ball_mesh);
+        const auto mover_arrow_mesh = create_arrow_mesh(default_mesh_source);
+        auto mover = std::make_shared<Mover>(mover_ball_mesh, mover_arrow_mesh);
 
         auto viewer = std::make_shared<Viewer>(
             window,

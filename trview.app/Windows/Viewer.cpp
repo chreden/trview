@@ -1019,11 +1019,11 @@ namespace trview
             {
                 _route->render(*_camera, _show_selection);
             }
+            _mover->render(*_camera, Colour::White);
 
             level->render_transparency(*_camera);
             _compass->render(*_camera);
 
-            _mover->render(*_camera, Colour::White);
         }
     }
 
@@ -1110,6 +1110,9 @@ namespace trview
             {
                 set_camera_mode(ICamera::Mode::Orbit);
             }
+
+            // TODO: Move this to a message?
+            _mover->set_target(waypoint);
         }
     }
 

@@ -22,6 +22,25 @@ namespace trview
             return platform_and_version.version == trlevel::LevelVersion::Tomb5 ? 0x3fff : 0x7fff;
         }
 
+        void add_tri(std::vector<Triangle>& triangles, const Vector3& v0, const Vector3& v1, const Vector3& v2, const Vector3& normal)
+        {
+            constexpr Vector2 uv0 = { 0, 0 };
+            constexpr Vector2 uv1 = { 1, 0 };
+            constexpr Vector2 uv2 = { 1, 1 };
+            const Color color = Colour::White;
+
+            triangles.push_back(
+                Triangle
+                {
+                    .collision_mode = Triangle::CollisionMode::Enabled,
+                    .colours = { color, color, color },
+                    .frames = { {.uvs = { uv0, uv1, uv2 } } },
+                    .normals = { normal, normal, normal },
+                    .texture_mode = Triangle::TextureMode::Untextured,
+                    .vertices = { v0, v1, v2 }
+                });
+        }
+
         void add_rect(std::vector<Triangle>& triangles, const Vector3& v0, const Vector3& v1, const Vector3& v2, const Vector3& v3, const Vector3& normal)
         {
             constexpr Vector2 uv0 = { 0, 0 };
@@ -273,6 +292,75 @@ namespace trview
         process_textured_triangles(mesh.textured_triangles, in_vertices, texture_storage, triangles, transparent_collision);
         process_coloured_rectangles(mesh.coloured_rectangles, in_vertices, texture_storage, triangles, platform_and_version);
         process_coloured_triangles(mesh.coloured_triangles, in_vertices, texture_storage, triangles, platform_and_version);
+
+        return source(triangles);
+    }
+
+    uint32_t next_index(uint32_t slice, uint32_t slices)
+    {
+        return slice == slices - 1 ? 1 : slice + 2;
+    }
+
+    std::shared_ptr<IMesh> create_arrow_mesh(const IMesh::Source& source)
+    {
+        const int slices = 48;
+
+        std::vector<Triangle> triangles;
+
+        constexpr float Pi2 = 6.283185307f;
+        constexpr float PoleWidth = 0.01f;
+        const Vector3 PoleLength { 0, 0.15f, 0 };
+        const Vector3 PointLength { 0, 0.05f, 0 };
+        constexpr float PointRatio = 1.75f;
+
+        const Color colour = Colour::White;
+        const float per_slice = Pi2 / slices;
+        const Matrix slice_rotation = Matrix::CreateRotationY(per_slice);
+
+        std::vector<Vector3> points;
+
+        const Vector3 top(0, 0, 0);
+        points.push_back(top);
+
+        Vector3 point = Vector3(0, 0, -PoleWidth);
+        for (uint32_t slice = 0; slice < slices; ++slice)
+        {
+            points.push_back(point);
+            point = Vector3::Transform(point, slice_rotation);
+        }
+
+        for (uint32_t slice = 0; slice < slices; ++slice)
+        {
+            add_tri(triangles, points[0], points[next_index(slice, slices)], points[slice + 1], Vector3::Down);
+        }
+
+        Vector3 normal { 0, 0, 1 };
+        for (uint32_t slice = 0; slice < slices; ++slice)
+        {
+            normal = Vector3::TransformNormal(normal, slice_rotation);
+            add_tri(triangles, points[slice + 1], points[next_index(slice, slices)], points[slice + 1] - PoleLength, normal);
+            add_tri(triangles, points[next_index(slice, slices)], points[next_index(slice, slices)] - PoleLength, points[slice + 1] - PoleLength, normal);
+        }
+
+        for (uint32_t slice = 0; slice < slices; ++slice)
+        {
+            add_tri(triangles, points[0] - PoleLength, points[slice + 1] - PoleLength, points[next_index(slice, slices)] - PoleLength, Vector3::Up);
+        }
+
+        for (uint32_t slice = 0; slice < slices; ++slice)
+        {
+            add_tri(triangles, points[0] - PoleLength, points[next_index(slice, slices)] * PointRatio - PoleLength, points[slice + 1] * PointRatio  - PoleLength, Vector3::Down);
+        }
+
+        for (uint32_t slice = 0; slice < slices; ++slice)
+        {
+            const Vector3 v0 = points[slice + 1] * PointRatio - PoleLength;
+            const Vector3 v1 = points[next_index(slice, slices)] * PointRatio - PoleLength;
+            const Vector3 v2 = points[0] - PoleLength - PointLength;
+            Vector3 point_normal = (v1 - v0).Cross(v2 - v0);
+            point_normal.Normalize();
+            add_tri(triangles, v0, v1, v2, point_normal);
+        }
 
         return source(triangles);
     }
